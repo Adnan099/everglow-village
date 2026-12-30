@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1a2e">
+<meta name="description" content="Step into a cozy Christmas village. Explore, collect stars, play tiny winter games, and leave a sealed letter for someone special.">
+<title>Everglow Village</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Mountains+of+Christmas:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=11">
+</head>
+<body>
+<a class="skip" href="#places">Skip village navigation</a>
+<canvas id="world" aria-label="A snowy Christmas village you can explore. Use WASD, arrow keys, tap, or the on-screen pad to move."></canvas>
+
+<main id="home" class="screen" hidden>
+  <div class="card">
+    <h1>Everglow Village</h1>
+    <p>Build a little snowy village. Friends walk in and post you letters. The letters stay sealed until <b>25 December</b>.</p>
+    <form id="createForm">
+      <label>Your name<input name="host" maxlength="40" required autocomplete="name"></label>
+      <label>Village name<input name="name" maxlength="50" required placeholder="Pinewood Hollow"></label>
+      <label>Welcome message (optional)<textarea name="greeting" maxlength="180" rows="2"></textarea></label>
+      <label>Season style
+        <select name="theme"><option value="frost">Midnight Frost</option><option value="ember">Warm Fireplace</option><option value="aurora">Northern Lights</option><option value="candy">Pink Winter</option></select></label>
+      <label>Who can read the letters on the 25th?
+        <select name="audience"><option value="everyone">Everyone with the link</option><option value="host">Only me</option></select></label>
+      <button class="primary">Build my village</button>
+      <p class="error" id="createError" role="alert"></p>
+    </form>
+    <div id="mine"></div>
+  </div>
+</main>
+
+<div id="hud" hidden>
+  <header><button id="navToggle" type="button" aria-label="Open Christmas village menu" aria-expanded="false" aria-controls="places">🎄</button><div><strong id="vName"></strong><span id="vClock"></span></div><button id="night" type="button" aria-pressed="false" aria-label="Night mode" title="Night mode">🌙</button><button id="share" type="button" aria-label="Copy village invite link" title="Share your village">↗</button><button id="music" aria-pressed="false" aria-label="Choose music" title="Choose music">♪</button></header>
+  <p id="banner" hidden></p>
+  <p id="stars"></p>
+  <p id="flakes"></p>
+  <button id="enter" class="primary" hidden></button>
+  <button id="throw" type="button" aria-label="Throw a snowball (F)">❄️<small>Throw</small></button>
+  <button id="fight" type="button" class="primary" hidden></button>
+  <div id="rolling" hidden><span id="rollText" role="status"></span><button id="stopPlay" type="button">Stop</button></div>
+  <nav id="places" aria-label="Places in the village"></nav>
+  <div id="mobilePad" aria-label="Movement controls">
+    <button type="button" data-dir="up" aria-label="Move up">▲</button>
+    <button type="button" data-dir="left" aria-label="Move left">◀</button>
+    <button type="button" data-dir="down" aria-label="Move down">▼</button>
+    <button type="button" data-dir="right" aria-label="Move right">▶</button>
+  </div>
+</div>
+
+<aside id="player" hidden aria-label="Christmas music player">
+  <span id="songName"></span>
+  <button id="songPause" type="button" aria-label="Pause music">⏸</button>
+  <button id="songNext" type="button" aria-label="Next song">⏭</button>
+  <button id="songStop" type="button" aria-label="Stop music">✕</button>
+  <audio id="song" preload="none"></audio>
+</aside>
+
+<dialog id="dialog"><button class="close" aria-label="Close">×</button><div id="body"></div></dialog>
+<p id="toast" role="status"></p>
+
+<script src="config.js?v=11"></script>
+<script src="api.js?v=11"></script>
+<script src="characters.js?v=11"></script>
+<script src="snow.js?v=11"></script>
+<script src="magic.js?v=11"></script>
+<script src="gifts.js?v=11"></script>
+<script src="themes.js?v=11"></script>
+<script src="play.js?v=11"></script>
+<script src="studio.js?v=11"></script>
+<script src="village.js?v=11"></script>
+<script src="app.js?v=11"></script>
+<script src="v10.js?v=11"></script>
+</body>
+</html>
